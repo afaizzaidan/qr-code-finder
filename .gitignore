@@ -1,0 +1,6 @@
+# Program pendukung (ffmpeg, yt-dlp, ZBar, Deno) terlalu besar untuk GitHub.
+# Unduh ulang dengan: powershell -ExecutionPolicy Bypass -File setup-tools.ps1
+/bin/
+
+# Hasil pemindaian lokal (json, log, tangkapan layar)
+/storage/

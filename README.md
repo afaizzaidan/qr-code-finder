@@ -50,6 +50,8 @@ Pemindaian berjalan sebagai **proses latar belakang** (`worker.php`). Halaman pr
 
 ### Windows (otomatis, portable ke folder `bin/`)
 
+Folder `bin/` tidak disertakan di repository karena ukurannya terlalu besar (ffmpeg > 100 MB). Setelah clone, jalankan skrip berikut untuk mengunduh semua program ke `bin/`:
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup-tools.ps1
 ```

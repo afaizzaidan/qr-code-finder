@@ -1,0 +1,6 @@
+# Apache/XAMPP: sembunyikan folder internal
+Options -Indexes
+RedirectMatch 403 ^.*/(storage|bin|lib|views)/
+<FilesMatch "^(config\.php|worker\.php|setup-tools\.ps1|README\.md)$">
+    Require all denied
+</FilesMatch>
