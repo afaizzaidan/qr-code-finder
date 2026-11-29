@@ -58,6 +58,23 @@ page_header('Cek sistem', 'check.php');
   <?= $allOk ? '<span class="badge badge-ok">Siap dipakai</span>' : '<span class="badge badge-err">Belum lengkap</span>' ?>
 </div>
 
+<?php if (Installer::supported() && (Installer::needed() || Installer::isActive())): ?>
+  <div class="alert alert-warn">
+    <?php if (Installer::isActive()): ?>
+      <strong>Program pendukung sedang dipasang…</strong>
+      <div class="alert-actions"><a class="btn btn-primary" href="install.php">Lihat progres →</a></div>
+    <?php else: ?>
+      <strong>Ada program yang belum terpasang.</strong> Pasang semuanya otomatis dengan satu klik.
+      <div class="alert-actions">
+        <?php if (is_local_request() && !Installer::blocker()): ?>
+          <form method="post" action="install.php?action=start"><button class="btn btn-primary" type="submit">Pasang otomatis</button></form>
+        <?php endif; ?>
+        <a href="install.php">Detail</a>
+      </div>
+    <?php endif; ?>
+  </div>
+<?php endif; ?>
+
 <div class="card">
   <table class="checks">
     <tbody>
@@ -76,8 +93,9 @@ page_header('Cek sistem', 'check.php');
 </div>
 
 <div class="card prose">
-  <h2>Pemasangan cepat (Windows)</h2>
-  <p>Jalankan skrip berikut dari folder proyek. Skrip mengunduh yt-dlp, ffmpeg, ZBar, dan Deno versi portable ke folder <code>bin/</code> tanpa mengubah sistem:</p>
+  <h2>Pemasangan (Windows)</h2>
+  <p>Cara termudah: buka halaman <a href="install.php">Pasang program pendukung</a> lalu klik <strong>Pasang otomatis</strong>.</p>
+  <p>Alternatif lewat PowerShell: jalankan skrip berikut dari folder proyek. Skrip mengunduh yt-dlp, ffmpeg, ZBar, dan Deno versi portable ke folder <code>bin/</code> tanpa mengubah sistem:</p>
   <pre>powershell -ExecutionPolicy Bypass -File setup-tools.ps1</pre>
   <h2>Linux</h2>
   <pre>sudo apt install ffmpeg zbar-tools

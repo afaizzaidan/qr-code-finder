@@ -258,6 +258,31 @@ table { width: 100%; border-collapse: collapse; }
 .shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; display: block; border: 1px solid var(--border); background: var(--surface-2); }
 .shots figcaption { font-size: .75rem; color: var(--muted); font-family: var(--mono); margin-top: 3px; }
 
+/* install page */
+.install-page { max-width: 780px; margin: 0 auto; }
+.inst-list { list-style: none; margin: 0 0 6px; padding: 0; }
+.inst-item { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--border); }
+.inst-item:last-child { border-bottom: 0; }
+.inst-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.inst-state { font-size: .85rem; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inst-icon { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid var(--border); display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #fff; }
+.inst-item.is-skip .inst-icon, .inst-item.is-done .inst-icon { background: var(--ok); border-color: var(--ok); }
+.inst-item.is-skip .inst-icon::after, .inst-item.is-done .inst-icon::after { content: "✓"; }
+.inst-item.is-done .inst-state, .inst-item.is-skip .inst-state { color: var(--ok); }
+.inst-item.is-download .inst-icon, .inst-item.is-extract .inst-icon { border-color: var(--primary); background: var(--primary); animation: pulse 1.2s infinite; }
+.inst-item.is-download .inst-state, .inst-item.is-extract .inst-state { color: var(--primary); }
+.inst-item.is-error .inst-icon { background: var(--err); border-color: var(--err); }
+.inst-item.is-error .inst-icon::after { content: "✕"; }
+.inst-item.is-error .inst-state { color: var(--err); }
+.install-start { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+.btn-lg { padding: 13px 26px; font-size: 1.05rem; }
+.install-done { text-align: center; padding: 36px 20px; }
+.done-icon { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-bg); color: var(--ok); font-size: 1.6rem; font-weight: 800; }
+.actions.center { justify-content: center; }
+.warn-text { color: var(--warn); }
+.alert-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.alert-actions form { margin: 0; }
+
 /* check page */
 .checks td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .checks tr:last-child td { border-bottom: 0; }

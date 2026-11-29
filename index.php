@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Waktu selesai harus lebih besar dari waktu mulai.';
     }
     if ($missing) {
-        $errors[] = 'Program pendukung belum lengkap: ' . implode(', ', $missing) . '. Buka halaman Cek Sistem.';
+        $errors[] = 'Program pendukung belum lengkap: ' . implode(', ', $missing) . '. Pasang dulu lewat tombol "Pasang otomatis".';
     }
 
     if (!$errors) {
@@ -79,8 +79,21 @@ page_header('Pindai video YouTube', 'index.php');
 
 <?php if ($missing): ?>
   <div class="alert alert-warn">
-    <strong>Program pendukung belum lengkap:</strong> <?= e(implode(', ', $missing)) ?>.
-    <a href="check.php">Lihat panduan pemasangan →</a>
+    <?php if (Installer::isActive()): ?>
+      <strong>Program pendukung sedang dipasang…</strong>
+      <div class="alert-actions"><a class="btn btn-primary" href="install.php">Lihat progres →</a></div>
+    <?php else: ?>
+      <strong>Program pendukung belum lengkap:</strong> <?= e(implode(', ', $missing)) ?>.
+      <?php if (Installer::supported() && is_local_request() && !Installer::blocker() && !in_array('php (CLI)', $missing, true)): ?>
+        Klik tombol di bawah untuk memasangnya otomatis (butuh internet, beberapa menit).
+        <div class="alert-actions">
+          <form method="post" action="install.php?action=start"><button class="btn btn-primary" type="submit">Pasang otomatis</button></form>
+          <a href="install.php">Detail</a>
+        </div>
+      <?php else: ?>
+        <a href="install.php">Lihat cara memasang →</a>
+      <?php endif; ?>
+    <?php endif; ?>
   </div>
 <?php endif; ?>
 

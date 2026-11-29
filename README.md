@@ -48,9 +48,17 @@ Pemindaian berjalan sebagai **proses latar belakang** (`worker.php`). Halaman pr
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp), [ffmpeg](https://www.gyan.dev/ffmpeg/builds/), [ZBar](https://sourceforge.net/projects/zbar/) (`zbarimg`)
 - Opsional: [Deno](https://github.com/denoland/deno) (JS runtime yang dianjurkan yt-dlp untuk YouTube)
 
-### Windows (otomatis, portable ke folder `bin/`)
+### Windows: tombol "Pasang otomatis"
 
-Folder `bin/` tidak disertakan di repository karena ukurannya terlalu besar (ffmpeg > 100 MB). Setelah clone, jalankan skrip berikut untuk mengunduh semua program ke `bin/`:
+yt-dlp, ffmpeg, dan Deno tidak disertakan di repository karena ukurannya terlalu besar (ffmpeg > 100 MB). ZBar sudah disertakan di `bin/zbar/`.
+
+1. Jalankan aplikasi (lihat [Menjalankan](#menjalankan)) lalu buka di browser.
+2. Halaman utama akan menampilkan **"Program pendukung belum lengkap"**. Klik **Pasang otomatis**.
+3. Tunggu progresnya selesai (± 175 MB, beberapa menit), lalu klik **Mulai memindai**.
+
+Semua program disimpan versi portable di folder `bin/` aplikasi; tidak ada yang dipasang ke Windows. Demi keamanan, tombol ini hanya berfungsi bila aplikasi dibuka dari komputer itu sendiri (`localhost`).
+
+Alternatif lewat PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup-tools.ps1
@@ -91,11 +99,13 @@ Untuk XAMPP: salin folder ke `htdocs`. Jika worker tidak berjalan, isi `tools.ph
 index.php        form pemindaian (POST → buat job → jalankan worker)
 job.php          halaman progres / hasil
 api.php          status (JSON), batal, hapus, ekspor CSV/JSON
+install.php      pemasangan otomatis program pendukung (Windows)
 history.php      riwayat
 check.php        cek sistem & panduan pemasangan
 shot.php         menyajikan tangkapan layar
-worker.php       worker CLI
+worker.php       worker CLI (pemindaian / pemasangan)
 lib/Scanner.php  pipeline unduh → frame → dekode → analisis
+lib/Installer.php  pengunduh program pendukung ke bin/
 lib/QrContent.php  pengenal jenis isi QR
 lib/app.php      helper (storage, proses, deteksi tool, waktu)
 views/           template hasil, progres, daftar

@@ -120,4 +120,58 @@
     };
     poll();
   }
+
+  // Tombol "Pasang otomatis": cegah klik ganda
+  document.addEventListener('submit', function (ev) {
+    if (ev.defaultPrevented || !/action=start/.test(ev.target.getAttribute('action') || '')) return;
+    var b = ev.target.querySelector('button[type=submit]');
+    if (b) { b.disabled = true; b.textContent = 'Memulai…'; }
+  });
+
+  // Halaman pemasangan: polling status setiap detik
+  var inst = document.getElementById('install');
+  if (inst && ['running', 'queued'].indexOf(inst.dataset.state) !== -1) {
+    var fmtMB = function (b) { return (b / 1048576).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' MB'; };
+    var stateText = function (i) {
+      switch (i.state) {
+        case 'skip': return 'Sudah ada';
+        case 'pending': return 'Menunggu';
+        case 'download': return i.total > 0 ? 'Mengunduh ' + Math.floor(i.bytes / i.total * 100) + '%' : (i.bytes ? 'Mengunduh… ' + fmtMB(i.bytes) : 'Menghubungkan…');
+        case 'extract': return 'Mengekstrak…';
+        case 'done': return 'Terpasang';
+        case 'error': return 'Gagal';
+      }
+      return '';
+    };
+    var instFailures = 0;
+    var instPoll = function () {
+      fetch('install.php?action=status', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (st) {
+          instFailures = 0;
+          var pct = Math.max(0, Math.min(100, st.progress || 0));
+          document.getElementById('i-bar').style.width = pct + '%';
+          document.getElementById('i-percent').textContent = Math.round(pct) + '%';
+          if (st.message) document.getElementById('i-message').textContent = st.message;
+          Object.keys(st.items || {}).forEach(function (key) {
+            var li = inst.querySelector('[data-key="' + key + '"]');
+            if (!li) return;
+            li.className = 'inst-item is-' + st.items[key].state;
+            li.querySelector('.inst-state').textContent = stateText(st.items[key]);
+          });
+          var log = document.getElementById('i-log');
+          if (log && typeof st.log === 'string') log.textContent = st.log;
+          if (['running', 'queued'].indexOf(st.state) === -1) {
+            setTimeout(function () { location.href = 'install.php'; }, 700);
+            return;
+          }
+          setTimeout(instPoll, 1000);
+        })
+        .catch(function () {
+          instFailures++;
+          setTimeout(instPoll, Math.min(10000, 1000 * instFailures));
+        });
+    };
+    instPoll();
+  }
 })();

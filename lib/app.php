@@ -13,6 +13,7 @@ mb_internal_encoding('UTF-8');
 
 require_once __DIR__ . '/QrContent.php';
 require_once __DIR__ . '/Scanner.php';
+require_once __DIR__ . '/Installer.php';
 require_once __DIR__ . '/view.php';
 
 date_default_timezone_set((string) config('timezone', 'Asia/Jakarta'));
@@ -55,9 +56,20 @@ function rrmdir(string $dir): void
     @rmdir($dir);
 }
 
+function storage_root(): string
+{
+    return rtrim((string) config('storage_dir', APP_ROOT . '/storage'), '/\\');
+}
+
 function jobs_dir(): string
 {
-    return ensure_dir(rtrim((string) config('storage_dir', APP_ROOT . '/storage'), '/\\') . '/jobs');
+    return ensure_dir(storage_root() . '/jobs');
+}
+
+/** Folder program portable (yt-dlp.exe, ffmpeg.exe, zbar/ …). */
+function bin_dir(): string
+{
+    return rtrim((string) config('bin_dir', APP_ROOT . '/bin'), '/\\');
 }
 
 function job_dir(string $id): string
@@ -275,15 +287,15 @@ function tail_text(string $text, int $lines = 8): string
 
 /* ------------------------------------------------------------------- tools */
 
-function find_tool(string $name): ?string
+function find_tool(string $name, bool $fresh = false): ?string
 {
     static $cache = [];
-    if (array_key_exists($name, $cache)) {
+    if (!$fresh && array_key_exists($name, $cache)) {
         return $cache[$name];
     }
     $win = PHP_OS_FAMILY === 'Windows';
     $exe = $win ? "$name.exe" : $name;
-    $bin = rtrim((string) config('bin_dir', APP_ROOT . '/bin'), '/\\');
+    $bin = bin_dir();
 
     $cands = [];
     $configured = (string) (config('tools', [])[$name] ?? '');
@@ -422,20 +434,55 @@ function kill_process($proc): void
     }
 }
 
-/** Jalankan worker.php di latar belakang lalu langsung kembali. */
+/** Jalankan worker.php untuk sebuah job di latar belakang lalu langsung kembali. */
 function spawn_worker(string $id): void
+{
+    spawn_php_worker($id, job_dir($id) . DIRECTORY_SEPARATOR . 'worker.log');
+}
+
+/**
+ * Jalankan "php worker.php <arg>" di latar belakang (output ke $log) lalu langsung kembali.
+ * $arg hanya boleh huruf, angka, "-" dan "_" karena melewati shell.
+ */
+function spawn_php_worker(string $arg, string $log): void
 {
     $php = php_cli();
     if (!$php) {
         throw new RuntimeException('PHP CLI tidak ditemukan. Isi tools.php di config.php.');
     }
+    if (!preg_match('/^[A-Za-z0-9_-]+$/', $arg)) {
+        throw new InvalidArgumentException('Argumen worker tidak valid');
+    }
     $script = APP_ROOT . DIRECTORY_SEPARATOR . 'worker.php';
-    $log = job_dir($id) . DIRECTORY_SEPARATOR . 'worker.log';
     if (PHP_OS_FAMILY === 'Windows') {
         $q = fn(string $s) => '"' . str_replace('"', '', $s) . '"';
-        $cmd = 'start "qrfinder" /B ' . $q($php) . ' ' . $q($script) . ' ' . $id . ' > ' . $q($log) . ' 2>&1';
+        $cmd = 'start "qrfinder" /B ' . $q($php) . ' ' . $q($script) . ' ' . $arg . ' > ' . $q($log) . ' 2>&1';
         pclose(popen($cmd, 'r'));
     } else {
-        exec(sprintf('nohup %s %s %s > %s 2>&1 &', escapeshellarg($php), escapeshellarg($script), escapeshellarg($id), escapeshellarg($log)));
+        exec(sprintf('nohup %s %s %s > %s 2>&1 &', escapeshellarg($php), escapeshellarg($script), escapeshellarg($arg), escapeshellarg($log)));
     }
+}
+
+/* ---------------------------------------------------------------- keamanan */
+
+/** Permintaan datang dari komputer ini sendiri, bukan dari perangkat lain di jaringan. */
+function is_local_request(): bool
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    return $ip === '::1' || $ip === '::ffff:127.0.0.1' || str_starts_with($ip, '127.');
+}
+
+/** Tolak POST yang dikirim dari situs lain (CSRF). */
+function is_same_origin_post(): bool
+{
+    if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {
+        return false;
+    }
+    $origin = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+    if ($origin === '') {
+        return true; // browser lama / permintaan non-browser
+    }
+    $port = parse_url($origin, PHP_URL_PORT);
+    $host = strtolower((string) parse_url($origin, PHP_URL_HOST)) . ($port ? ':' . $port : '');
+    return $host === strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 }

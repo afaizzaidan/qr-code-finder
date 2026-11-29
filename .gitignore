@@ -1,6 +1,9 @@
-# Program pendukung (ffmpeg, yt-dlp, ZBar, Deno) terlalu besar untuk GitHub.
-# Unduh ulang dengan: powershell -ExecutionPolicy Bypass -File setup-tools.ps1
-/bin/
+# Program pendukung besar (ffmpeg, yt-dlp, Deno) tidak disimpan di GitHub (> 100 MB).
+# Pasang lewat tombol "Pasang otomatis" di aplikasi, atau:
+#   powershell -ExecutionPolicy Bypass -File setup-tools.ps1
+# ZBar (bin/zbar/, ± 7 MB, LGPL) disertakan karena installer aslinya butuh 7-Zip.
+/bin/*
+!/bin/zbar/
 
-# Hasil pemindaian lokal (json, log, tangkapan layar)
+# Hasil pemindaian & status pemasangan lokal
 /storage/
