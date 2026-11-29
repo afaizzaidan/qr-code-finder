@@ -1,0 +1,126 @@
+{
+    "id": "20261126-215623-c63d5e",
+    "generated_at": 1795705010,
+    "app_version": "1.0.0",
+    "video": {
+        "id": "OS9bc8de_vE",
+        "title": "How to Make a Video QR Code",
+        "channel": "Tony Vincent",
+        "channel_url": "https://www.youtube.com/channel/UCxK7_qVsBHHMlzLSPPJqw_Q",
+        "duration": 154,
+        "thumbnail": "https://i.ytimg.com/vi_webp/OS9bc8de_vE/maxresdefault.webp",
+        "upload_date": "20180801",
+        "view_count": 371268,
+        "url": "https://www.youtube.com/watch?v=OS9bc8de_vE"
+    },
+    "options": {
+        "interval": 1,
+        "quality": 720,
+        "start": 0,
+        "end": 154
+    },
+    "stats": {
+        "frames_scanned": 154,
+        "scanned_seconds": 154,
+        "unique_qr": 2,
+        "appearances": 5,
+        "detections": 30,
+        "first_qr_at": 85,
+        "elapsed": 26.9
+    },
+    "qrs": [
+        {
+            "no": 1,
+            "data": "http://goQR.me",
+            "content": {
+                "type": "url",
+                "label": "Tautan (URL)",
+                "summary": "goqr.me",
+                "fields": {
+                    "Domain": "goqr.me",
+                    "Protokol": "HTTP"
+                },
+                "href": "http://goQR.me",
+                "warnings": [
+                    "Memakai HTTP (tidak terenkripsi)."
+                ]
+            },
+            "first_seen": 85,
+            "last_seen": 98,
+            "appearances": 2,
+            "detections": 6,
+            "total_visible": 8,
+            "segments": [
+                {
+                    "start": 85,
+                    "end": 86,
+                    "visible": 2,
+                    "hits": 2,
+                    "frames": 2,
+                    "shot": "q1_s1.jpg",
+                    "shot_t": 85
+                },
+                {
+                    "start": 93,
+                    "end": 98,
+                    "visible": 6,
+                    "hits": 4,
+                    "frames": 6,
+                    "shot": "q1_s2.jpg",
+                    "shot_t": 94
+                }
+            ]
+        },
+        {
+            "no": 2,
+            "data": "https://drive.google.com/open?id=1mRXdXkq-HyDluFx08ORUf8yoDupmnikR",
+            "content": {
+                "type": "url",
+                "label": "Tautan (URL) · Google Drive",
+                "summary": "drive.google.com/open",
+                "fields": {
+                    "Domain": "drive.google.com",
+                    "Platform": "Google Drive",
+                    "Protokol": "HTTPS (terenkripsi)",
+                    "Path": "/open"
+                },
+                "href": "https://drive.google.com/open?id=1mRXdXkq-HyDluFx08ORUf8yoDupmnikR",
+                "warnings": []
+            },
+            "first_seen": 94,
+            "last_seen": 132,
+            "appearances": 3,
+            "detections": 24,
+            "total_visible": 24,
+            "segments": [
+                {
+                    "start": 94,
+                    "end": 103,
+                    "visible": 10,
+                    "hits": 10,
+                    "frames": 10,
+                    "shot": "q2_s1.jpg",
+                    "shot_t": 98
+                },
+                {
+                    "start": 107,
+                    "end": 119,
+                    "visible": 13,
+                    "hits": 13,
+                    "frames": 13,
+                    "shot": "q2_s2.jpg",
+                    "shot_t": 113
+                },
+                {
+                    "start": 132,
+                    "end": 132,
+                    "visible": 1,
+                    "hits": 1,
+                    "frames": 1,
+                    "shot": "q2_s3.jpg",
+                    "shot_t": 132
+                }
+            ]
+        }
+    ]
+}

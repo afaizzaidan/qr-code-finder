@@ -1,0 +1,24 @@
+{
+    "state": "done",
+    "step": "analyze",
+    "progress": 100,
+    "message": "Selesai: 0 QR unik ditemukan",
+    "created_at": 1795704918,
+    "updated_at": 1795704949,
+    "pid": 20692,
+    "started_at": 1795704923,
+    "error": null,
+    "step_progress": 100,
+    "video": {
+        "id": "bMtOQsMAZLI",
+        "title": "How do I find the QR code on my phone?",
+        "channel": "Ask About Wellness & Tech",
+        "channel_url": "https://www.youtube.com/channel/UCZQQAy0gjHZ0Zl-YZXpYl_w",
+        "duration": 142,
+        "thumbnail": "https://i.ytimg.com/vi_webp/bMtOQsMAZLI/maxresdefault.webp",
+        "upload_date": "20210206",
+        "view_count": 3341,
+        "url": "https://www.youtube.com/watch?v=bMtOQsMAZLI"
+    },
+    "finished_at": 1795704949
+}
